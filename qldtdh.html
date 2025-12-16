@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    th{
+        border: 1px solid;
+        background-color: aquamarine;
+    }
+    td{
+        width: 100px;
+        height: 40px;
+        border: 1px solid;
+        text-align: center;
+    }
+</style>
+<h1>Điểm thi đại học</h1>
+<button onclick="addStudent()">Thêm học viên</button>
+<table>
+    <thead>
+        <th>Tên học viên</th>
+        <th>Điểm Toán</th>
+        <th>Điểm Hoá</th>
+        <th>Điểm Lý</th>
+        <th>Điểm tổng</th>
+        <th>Điểm TB</th>
+    </thead>
+    <tbody id="student-list">
+
+    </tbody>
+</table>
+<body>
+    <script>
+        class Student{
+            constructor(_name, _math, _chemistry, _physical){ //Hàm khởi tạo
+                this.name = _name;
+                this.math = _math;
+                this.chemistry = _chemistry;
+                this.physical = _physical; 
+                this.subjectLength = 3;
+                // this.total = 0;
+            }
+            // Phương thức = có return - không có turn
+            getTotal(){
+                let sum = this.math + this.chemistry + this.physical;
+                return sum;
+            }
+
+            getAvg(){
+                return (this.getTotal()/this.subjectLength).toFixed(2);
+            }
+
+            getHTML(){
+                let html = `
+                    <tr>
+                        <td>${this.name}</td>    
+                        <td>${this.math}</td>    
+                        <td>${this.chemistry}</td>    
+                        <td>${this.physical}</td>    
+                        <td>${this.getTotal()}</td>    
+                        <td>${this.getAvg()}</td>    
+                    </tr>
+                `;
+                return html;
+            }
+        }
+
+        // Chương trình
+        let student1 = new Student("Duy Long",7,6,9)
+        let student2 = new Student("Bùi Bắc",8,10,6)
+
+        student1.physical = 10;
+        student1.name = "Lương Duy Long";
+
+        // let student1 = {
+        //     name: " Xuân Trường",
+        //     math: 9,
+        //     chemistry: 8,
+        //     physical: 10
+        // }
+
+        // let student2 = {
+        //     name: "Ngọc Anh",
+        //     math: 10,
+        //     chemistry: 9,
+        //     physical: 6
+        // }
+
+        let students = [student1,student2]
+
+        function displayStudents(){
+            let str = "";
+            for(let i = 0; i < students.length;i++){
+                str += students[i].getHTML();
+            }
+            document.getElementById("student-list").innerHTML = str;
+        }
+
+        function addStudent(){
+            let newStudent = new Student("Nhật Nam",7,6,9);
+            students.push(newStudent);
+            displayStudents()
+        }
+        //Refactor => tối ưu code gọn gàng, nhưng không thay đổi kết quả
+
+        displayStudents();
+    </script>
+</body>
+</html>
